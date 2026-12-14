@@ -19,6 +19,13 @@ const NOVIDADES_CONFIG = {
   "selo": "#c2504a",
   "novidades": [
     {
+      "id": "gestao-completa-2026-12-14",
+      "data": "14/12/2026",
+      "titulo": "Agora você cuida da agenda e das pacientes aqui",
+      "texto": "Sua área ganhou um painel de gestão: atendimentos de hoje e dos próximos dias, pacientes cadastradas, seus serviços e postagens da vitrine — tudo num lugar só, junto de postar foto.",
+      "comoUsar": "agende o atendimento com data e hora, cadastre suas pacientes (clínico ou domiciliar) e mude o status pra confirmado, concluído ou cancelado."
+    },
+    {
       "id": "estetica-premium-2026-12-14",
       "data": "14/12/2026",
       "titulo": "Página mais alinhada e profissional",

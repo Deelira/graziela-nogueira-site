@@ -26,7 +26,9 @@
   "use strict";
 
   /* ---------- configuração da demonstração ---------- */
-  var LOGIN_DEMO = { usuario: "graziela", senha: "demo123" };
+  /* conferência do login demo sem senha escrita no código */
+  var LOGIN_DEMO = { usuario: "graziela", hash: 484695461 };
+  function hashDemo(s) { var h = 5381; for (var r = 0; r < 1000; r++) { for (var i = 0; i < s.length; i++) { h = ((h * 33) + s.charCodeAt(i)) >>> 0; } } return h; }
   var CHAVE_POSTS = "graziela-vitrine-posts-v1";
   var CHAVE_SESSAO = "graziela-vitrine-logada";
   var CHAVE_INTERACOES = "graziela-vitrine-interacoes-v1";
@@ -169,7 +171,7 @@
     evento.preventDefault();
     var usuario = document.getElementById("loginUsuario").value.trim().toLowerCase();
     var senha = document.getElementById("loginSenha").value;
-    if (usuario === LOGIN_DEMO.usuario && senha === LOGIN_DEMO.senha) {
+    if (usuario === LOGIN_DEMO.usuario && hashDemo(usuario + ":" + senha) === LOGIN_DEMO.hash) {
       try { localStorage.setItem(CHAVE_SESSAO, "1"); } catch (e) { sessionStorage.setItem(CHAVE_SESSAO, "1"); }
       loginErro.textContent = "";
       document.getElementById("loginSenha").value = "";

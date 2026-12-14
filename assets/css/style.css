@@ -1,0 +1,724 @@
+/* ============================================================
+   Graziela Nogueira — Fisioterapeuta Pélvica e Obstétrica
+   Identidade visual que eu criei pra você, aplicada na página:
+   terracota #CC8863, creme #F2E4D5 e branco, com tons derivados
+   do terracota para texto e botões (leitura confortável).
+   Serifada elegante nos títulos, como a da sua assinatura.
+   Mobile-first: tudo pensado primeiro para o celular.
+   ============================================================ */
+
+:root {
+  --terracota: #CC8863;
+  --terracota-escura: #A96A47;
+  --terracota-profunda: #8F5636;
+  --creme-marca: #F2E4D5;
+  --creme: #FAF3EA;
+  --creme-escuro: #F2E4D5;
+  --marrom: #54341F;
+  --marrom-escuro: #4E3120;
+  --texto: #54341F;
+  --texto-suave: #7C5B44;
+  --branco: #ffffff;
+  --linha: #EAD9C6;
+  --sombra: 0 12px 32px rgba(84, 52, 31, .09);
+  --raio: 20px;
+}
+
+* { box-sizing: border-box; }
+
+/* hidden sempre esconde, mesmo em elementos com display próprio
+   (formulários do painel, prévia da foto etc.) */
+[hidden] { display: none !important; }
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: clip;
+}
+
+body {
+  margin: 0;
+  background: var(--creme);
+  color: var(--texto);
+  font-family: "Montserrat", system-ui, -apple-system, sans-serif;
+  font-size: 17px;
+  line-height: 1.55;
+  overflow-x: clip;
+}
+
+h1, h2, h3 {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  color: var(--marrom);
+  line-height: 1.15;
+  margin: 0;
+}
+
+p { margin: 0; }
+a { color: var(--terracota-profunda); }
+img { max-width: 100%; display: block; }
+
+.container {
+  width: 100%;
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* ---------- faixa de exemplo ---------- */
+.faixa-exemplo {
+  background: rgba(143, 86, 54, .96);
+  color: var(--creme-marca);
+  text-align: center;
+  font-size: .8rem;
+  font-weight: 600;
+  letter-spacing: .04em;
+  padding: 7px 16px;
+}
+
+/* ---------- topo ---------- */
+.topo {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: rgba(255, 255, 255, .78);
+  backdrop-filter: blur(14px) saturate(1.15);
+  -webkit-backdrop-filter: blur(14px) saturate(1.15);
+  border-bottom: 1px solid var(--linha);
+}
+
+.topo-in {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding-top: 9px;
+  padding-bottom: 9px;
+}
+
+.marca {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  text-decoration: none;
+  min-width: 0;
+}
+
+.marca-logo {
+  height: 58px;
+  width: auto;
+  max-width: 62vw;
+  object-fit: contain;
+}
+
+.menu { display: none; margin-left: auto; gap: 4px; }
+.menu a {
+  text-decoration: none;
+  color: var(--marrom);
+  font-weight: 600;
+  font-size: .92rem;
+  padding: 8px 12px;
+  border-radius: 999px;
+}
+.menu a:hover { background: rgba(242, 228, 213, .75); }
+
+.topo .btn { margin-left: auto; }
+@media (min-width: 760px) {
+  .menu { display: flex; }
+  .topo .btn { margin-left: 8px; }
+}
+@media (max-width: 430px) {
+  .marca-logo { height: 50px; }
+}
+
+/* ---------- botões ----------
+   Refinados e modernos: menores, tipografia leve, fundos
+   translúcidos com leve blur, borda fina e sombra suave,
+   sempre nas cores da sua identidade. */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  border: 1px solid rgba(143, 86, 54, .55);
+  background: rgba(143, 86, 54, .90);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  font-size: .95rem;
+  letter-spacing: .01em;
+  text-decoration: none;
+  text-align: center;
+  padding: 10px 22px;
+  border-radius: 999px;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(84, 52, 31, .16);
+  transition: transform .15s ease, box-shadow .15s ease, background .15s ease;
+}
+.btn:hover {
+  background: rgba(120, 70, 42, .96);
+  transform: translateY(-1px);
+  box-shadow: 0 10px 24px rgba(84, 52, 31, .20);
+}
+.btn:active { transform: translateY(0); box-shadow: 0 5px 14px rgba(84, 52, 31, .16); }
+.btn-grande { font-size: 1rem; padding: 12px 28px; min-height: 48px; }
+.btn-pequeno { padding: 8px 19px; font-size: .9rem; min-height: 42px; }
+.btn-contorno {
+  background: rgba(255, 255, 255, .45);
+  color: var(--marrom);
+  border-color: rgba(169, 106, 71, .55);
+  box-shadow: 0 8px 20px rgba(84, 52, 31, .10);
+}
+.btn-contorno:hover { background: rgba(242, 228, 213, .80); }
+
+/* ---------- hero ---------- */
+.hero {
+  position: relative;
+  overflow: hidden;
+  padding: 52px 0 58px;
+  background: linear-gradient(165deg, var(--creme-marca), var(--creme) 62%, var(--branco));
+}
+.hero-simbolo {
+  position: absolute;
+  right: -34px;
+  top: 50%;
+  transform: translateY(-50%);
+  height: 118%;
+  width: auto;
+  opacity: .16;
+  pointer-events: none;
+}
+/* círculos decorativos em terracota, como na sua identidade */
+.hero::before,
+.hero::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  background: var(--terracota);
+  opacity: .20;
+  pointer-events: none;
+}
+.hero::before { width: 340px; height: 340px; top: -170px; right: -110px; }
+.hero::after { width: 220px; height: 220px; bottom: -140px; left: -90px; opacity: .14; }
+.hero .container { position: relative; z-index: 1; }
+
+.hero-local {
+  color: var(--terracota-escura);
+  font-weight: 700;
+  letter-spacing: .18em;
+  font-size: .85rem;
+  margin-bottom: 16px;
+}
+
+.hero h1 {
+  font-size: clamp(2.3rem, 8.5vw, 3.9rem);
+  font-weight: 600;
+  max-width: 13em;
+}
+
+.hero-sub {
+  margin: 20px 0 30px;
+  font-size: 1.13rem;
+  color: var(--texto-suave);
+  max-width: 34em;
+}
+
+.hero-nota { margin-top: 14px; color: var(--texto-suave); font-size: .95rem; }
+
+/* ---------- seções ---------- */
+.secao { padding: 54px 0; }
+.secao h2 { font-size: clamp(1.8rem, 6vw, 2.5rem); font-weight: 600; margin-bottom: 26px; }
+.secao-sub { color: var(--texto-suave); margin-top: -14px; max-width: 36em; }
+
+/* ---------- serviços ---------- */
+.servicos { display: grid; gap: 16px; }
+@media (min-width: 820px) {
+  .servicos { grid-template-columns: repeat(3, 1fr); }
+  .servico { flex-direction: column; }
+}
+
+.servico {
+  display: flex;
+  gap: 16px;
+  background: rgba(255, 255, 255, .78);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(234, 217, 198, .85);
+  border-radius: var(--raio);
+  padding: 24px;
+  box-shadow: var(--sombra);
+}
+.servico-ponto {
+  flex: 0 0 auto;
+  width: 26px;
+  height: 26px;
+  margin-top: 5px;
+  border-radius: 50%;
+  background: var(--creme-marca);
+  position: relative;
+}
+.servico-ponto::after {
+  content: "";
+  position: absolute;
+  inset: 7px;
+  border-radius: 50%;
+  background: var(--terracota-escura);
+}
+.servico h3 { font-size: 1.45rem; font-weight: 600; margin-bottom: 6px; }
+.servico p { color: var(--texto-suave); }
+
+.citacao-nota {
+  display: block;
+  margin-top: 14px;
+  font-family: "Montserrat", system-ui, sans-serif;
+  font-size: .92rem;
+  font-weight: 500;
+  color: var(--creme-marca);
+}
+.citacao {
+  margin: 34px 0 0;
+  background: linear-gradient(150deg, rgba(143, 86, 54, .94), rgba(120, 70, 42, .90));
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  box-shadow: 0 14px 34px rgba(84, 52, 31, .16);
+  color: #FFF7EC;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(1.35rem, 5vw, 1.9rem);
+  line-height: 1.35;
+  border-radius: var(--raio);
+  padding: 32px 30px;
+}
+
+/* ---------- sobre ---------- */
+.secao-sobre { background: var(--creme-escuro); }
+.sobre-grid { display: grid; gap: 30px; align-items: center; }
+@media (min-width: 820px) {
+  .sobre-grid { grid-template-columns: 340px 1fr; gap: 48px; }
+}
+.sobre-foto {
+  aspect-ratio: 4 / 5;
+  max-width: 340px;
+  width: 100%;
+  margin: 0 auto;
+  border-radius: 28px;
+  background: linear-gradient(160deg, var(--branco), var(--creme-marca) 55%, #E4C3A6);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  box-shadow: var(--sombra);
+}
+.sobre-logo { width: 72%; max-width: 250px; height: auto; }
+.sobre-foto-nota {
+  color: var(--terracota-profunda);
+  font-weight: 600;
+  font-size: .9rem;
+  background: rgba(255, 255, 255, .60);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, .7);
+  border-radius: 999px;
+  padding: 5px 14px;
+}
+.sobre-texto {
+  background: rgba(255, 255, 255, .58);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-left: 3px solid var(--terracota);
+  border-radius: 0 16px 16px 0;
+  padding: 18px 20px 4px;
+  margin-bottom: 16px;
+}
+.sobre-grid p { margin-bottom: 16px; color: var(--texto); }
+.sobre-grid .btn { margin-top: 8px; }
+
+/* ---------- vitrine viva ---------- */
+.vitrine-cabeca {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 26px;
+}
+.vitrine-cabeca h2 { margin-bottom: 10px; }
+.vitrine-cabeca .secao-sub { margin-top: 0; }
+.vitrine-cabeca .btn { margin-left: auto; }
+
+.painel {
+  background: rgba(255, 255, 255, .82);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(234, 217, 198, .85);
+  border-radius: var(--raio);
+  box-shadow: var(--sombra);
+  padding: 26px;
+  margin-bottom: 30px;
+}
+.painel-form { display: grid; gap: 14px; max-width: 460px; }
+.painel-form h3 { font-size: 1.4rem; font-weight: 600; }
+.painel-form label { display: grid; gap: 6px; font-weight: 600; color: var(--marrom); font-size: .95rem; }
+.painel-form input[type="text"],
+.painel-form input[type="password"],
+.painel-form textarea {
+  font: inherit;
+  font-weight: 500;
+  color: var(--texto);
+  background: rgba(255, 255, 255, .68);
+  border: 1px solid rgba(234, 217, 198, .95);
+  border-radius: 14px;
+  padding: 11px 15px;
+  width: 100%;
+}
+.painel-form input:focus,
+.painel-form textarea:focus { outline: none; border-color: var(--terracota-escura); }
+.painel-form input[type="file"] { font: inherit; font-size: .92rem; }
+.painel-erro { color: #b3261e; font-weight: 700; min-height: 1.2em; margin: 0; }
+.painel-nota { color: var(--texto-suave); font-size: .88rem; }
+.painel-acoes { display: flex; flex-wrap: wrap; gap: 12px; }
+.post-previa {
+  border-radius: 14px;
+  max-height: 260px;
+  width: 100%;
+  object-fit: cover;
+}
+
+/* Seu feed rola aqui dentro: só 3 postagens aparecem por vez
+   (a altura exata quem calcula é o JavaScript, medindo os cartões),
+   e as próximas você vê rolando, sem esticar a página. */
+.galeria-rolavel { position: relative; }
+.galeria {
+  display: grid;
+  gap: 20px;
+  grid-template-columns: 1fr;
+  overflow-y: auto;
+  /* Sem travar a rolagem: no topo do feed, rolar pra cima sobe a
+     página; no fim, rolar pra baixo desce a página (encadeamento
+     natural, no toque e na roda do mouse). */
+  overscroll-behavior: auto;
+  scroll-behavior: smooth;
+  scrollbar-width: thin;
+  scrollbar-color: var(--terracota-escura) var(--creme-marca);
+  padding: 4px 6px 10px 4px;
+  margin: -4px -6px 0 -4px;
+}
+.galeria::-webkit-scrollbar { width: 8px; }
+.galeria::-webkit-scrollbar-track { background: var(--creme-marca); border-radius: 999px; }
+.galeria::-webkit-scrollbar-thumb { background: var(--terracota-escura); border-radius: 999px; }
+.galeria:focus-visible { outline: 3px solid var(--terracota); outline-offset: 3px; border-radius: var(--raio); }
+/* No computador, suas 3 postagens ficam lado a lado; no celular,
+   uma embaixo da outra. Nos dois casos, só 3 por vez. */
+@media (min-width: 700px) { .galeria { grid-template-columns: repeat(3, 1fr); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .galeria { scroll-behavior: auto; }
+}
+
+.post {
+  cursor: pointer;
+  background: rgba(255, 255, 255, .85);
+  border: 1px solid rgba(234, 217, 198, .85);
+  border-radius: var(--raio);
+  overflow: hidden;
+  box-shadow: var(--sombra);
+  display: flex;
+  flex-direction: column;
+}
+.post-foto {
+  aspect-ratio: 4 / 3;
+  width: 100%;
+  object-fit: cover;
+  background: var(--creme-marca);
+}
+/* cartões de exemplo: gradiente nas cores da marca + ícone, sem foto inventada */
+.post-exemplo-arte {
+  aspect-ratio: 4 / 3;
+  display: grid;
+  place-items: center;
+  color: rgba(255, 255, 255, .92);
+}
+.post-exemplo-arte svg { width: 64px; height: 64px; }
+.arte-1 { background: linear-gradient(150deg, var(--terracota), var(--terracota-profunda)); }
+.arte-2 { background: linear-gradient(150deg, #E4C3A6, var(--terracota)); }
+.arte-3 { background: linear-gradient(150deg, var(--terracota-escura), var(--marrom-escuro)); }
+
+.post-corpo { padding: 16px 18px 18px; display: grid; gap: 6px; flex: 1; }
+.post-legenda { color: var(--texto); overflow-wrap: anywhere; }
+.post-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--texto-suave);
+  font-size: .85rem;
+  font-weight: 600;
+  margin-top: auto;
+  padding-top: 6px;
+}
+.post-selo-exemplo {
+  background: var(--creme-marca);
+  color: var(--marrom);
+  border-radius: 999px;
+  padding: 2px 10px;
+  font-size: .75rem;
+  letter-spacing: .03em;
+}
+.post-excluir {
+  margin-left: 2px;
+  border: none;
+  background: transparent;
+  color: #b3261e;
+  font: inherit;
+  font-weight: 700;
+  font-size: .85rem;
+  cursor: pointer;
+  padding: 4px 6px;
+}
+.post:focus-visible { outline: 3px solid var(--terracota); outline-offset: 3px; }
+.post-contagens {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-left: auto;
+}
+.post-contagens span { display: inline-flex; align-items: center; gap: 5px; }
+.post-contagens svg { width: 17px; height: 17px; color: var(--terracota-profunda); }
+.post-contagens .curtiu svg { fill: var(--terracota-profunda); }
+.galeria-vazia { color: var(--texto-suave); text-align: center; padding: 30px 0; }
+
+/* ---------- post aberto (foto de um lado, conversa do outro) ---------- */
+body.sem-rolagem { overflow: hidden; }
+.post-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: grid;
+  place-items: center;
+  padding: 14px;
+}
+.post-modal[hidden] { display: none; }
+.post-modal-fundo {
+  position: absolute;
+  inset: 0;
+  background: rgba(62, 38, 22, .55);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+.post-modal-caixa {
+  position: relative;
+  width: min(980px, 100%);
+  max-height: 92dvh;
+  background: rgba(255, 255, 255, .96);
+  border: 1px solid rgba(255, 255, 255, .6);
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: 0 24px 60px rgba(62, 38, 22, .35);
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+}
+.post-modal-fechar {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 2;
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(234, 217, 198, .8);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, .72);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: var(--marrom);
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(62, 38, 22, .18);
+}
+.post-modal-fechar svg { width: 19px; height: 19px; }
+.post-modal-foto {
+  background: var(--creme-marca);
+  min-height: 0;
+}
+.post-modal-foto img {
+  width: 100%;
+  height: 100%;
+  max-height: 38dvh;
+  object-fit: cover;
+}
+.post-modal-foto .post-exemplo-arte {
+  aspect-ratio: auto;
+  height: 100%;
+  min-height: 220px;
+  max-height: 38dvh;
+}
+.post-modal-foto .post-exemplo-arte svg { width: 92px; height: 92px; }
+.post-modal-lado {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 22px 22px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-height: 0;
+}
+.post-modal-autora {
+  font-weight: 700;
+  color: var(--marrom);
+}
+.post-modal-autora span {
+  color: var(--texto-suave);
+  font-weight: 600;
+  font-size: .88rem;
+  margin-left: 6px;
+}
+.post-modal-legenda {
+  font-size: 1.08rem;
+  color: var(--texto);
+  overflow-wrap: anywhere;
+}
+.post-curtir {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 42px;
+  border: 1px solid rgba(169, 106, 71, .55);
+  background: rgba(250, 243, 234, .72);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  color: var(--marrom);
+  font: inherit;
+  font-weight: 600;
+  font-size: .95rem;
+  padding: 8px 18px;
+  border-radius: 999px;
+  cursor: pointer;
+  box-shadow: 0 6px 16px rgba(84, 52, 31, .10);
+  transition: background .15s ease, transform .15s ease;
+}
+.post-curtir svg { width: 20px; height: 20px; color: var(--terracota-profunda); }
+.post-curtir[aria-pressed="true"] { background: rgba(242, 228, 213, .92); }
+.post-curtir[aria-pressed="true"] svg { fill: var(--terracota-profunda); }
+.post-curtir-contagem { color: var(--texto-suave); font-size: .92rem; }
+.post-comentarios {
+  display: grid;
+  gap: 12px;
+  border-top: 1px solid var(--linha);
+  padding-top: 16px;
+}
+.post-comentarios-vazio { color: var(--texto-suave); }
+.post-comentario {
+  background: rgba(250, 243, 234, .78);
+  border: 1px solid rgba(234, 217, 198, .85);
+  border-radius: 16px;
+  padding: 12px 15px;
+}
+.post-comentario strong { color: var(--marrom); }
+.post-comentario small {
+  color: var(--texto-suave);
+  font-weight: 600;
+  margin-left: 8px;
+}
+.post-comentario p { margin-top: 3px; overflow-wrap: anywhere; }
+.post-comentar {
+  display: grid;
+  gap: 12px;
+  border-top: 1px solid var(--linha);
+  padding-top: 16px;
+  margin-top: auto;
+}
+.post-comentar label { display: grid; gap: 6px; font-weight: 600; color: var(--marrom); font-size: .95rem; }
+.post-comentar label span { color: var(--texto-suave); font-weight: 600; }
+.post-comentar input,
+.post-comentar textarea {
+  font: inherit;
+  font-weight: 500;
+  color: var(--texto);
+  background: rgba(255, 255, 255, .68);
+  border: 1px solid rgba(234, 217, 198, .95);
+  border-radius: 14px;
+  padding: 11px 15px;
+  width: 100%;
+}
+.post-comentar input:focus,
+.post-comentar textarea:focus { outline: none; border-color: var(--terracota-escura); }
+.post-comentar .btn { justify-self: start; }
+
+@media (min-width: 760px) {
+  .post-modal-caixa {
+    grid-template-rows: none;
+    grid-template-columns: 1.15fr .85fr;
+    height: min(720px, 92dvh);
+  }
+  .post-modal-foto img,
+  .post-modal-foto .post-exemplo-arte {
+    max-height: none;
+    height: 100%;
+  }
+}
+
+/* ---------- contato ---------- */
+.secao-contato { padding-top: 10px; }
+.contato-caixa {
+  background: rgba(255, 255, 255, .80);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(234, 217, 198, .85);
+  border-radius: 28px;
+  box-shadow: var(--sombra);
+  text-align: center;
+  padding: 44px 24px;
+}
+.contato-caixa h2 { margin-bottom: 14px; }
+.contato-caixa p { color: var(--texto-suave); }
+.contato-acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  justify-content: center;
+  margin: 28px 0 18px;
+}
+.contato-fone { font-weight: 600; }
+.contato-fone a { text-decoration: none; }
+
+/* ---------- rodapé ---------- */
+.rodape {
+  background: linear-gradient(180deg, rgba(78, 49, 32, .97), var(--marrom-escuro));
+  padding: 48px 0 46px;
+  text-align: center;
+  color: var(--creme-marca);
+  font-size: .95rem;
+}
+/* seu logo completo, inteiro e com respiro — sem corte nenhum */
+.rodape-logo {
+  width: min(330px, 82vw);
+  height: auto;
+  object-fit: contain;
+  margin: 0 auto 18px;
+}
+.rodape-credito { margin-top: 18px; font-size: .88rem; font-weight: 500; color: rgba(228, 195, 166, .9); }
+.rodape-credito a { font-weight: 600; color: var(--creme-marca); text-decoration: none; }
+.rodape-credito a:hover { text-decoration: underline; }
+
+/* ---------- área separada de postar (admin.html) ----------
+   Página fora da pública: só a Graziela entra, posta e exclui.
+   Reaproveita topo, botões, painel e cartões da identidade. */
+.admin-secao { padding: 40px 0 60px; }
+.admin-cabeca { margin-bottom: 26px; }
+.admin-cabeca h1 {
+  font-size: clamp(1.9rem, 6vw, 2.6rem);
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+.admin-cabeca .secao-sub { margin-top: 0; }
+.admin-sucesso { color: var(--terracota-profunda); font-weight: 700; min-height: 1.2em; margin: 0; }
+.admin-lista-cabeca {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  margin: 34px 0 18px;
+}
+.admin-lista-cabeca h2 { font-size: clamp(1.5rem, 5vw, 2rem); font-weight: 600; }
+.admin-lista-cabeca .btn { margin-left: auto; }
+.admin-galeria { overflow: visible; }
+.admin-galeria .post { cursor: default; }

@@ -386,9 +386,10 @@ img { max-width: 100%; display: block; }
   object-fit: cover;
 }
 
-/* Seu feed rola aqui dentro: só 3 postagens aparecem por vez
-   (a altura exata quem calcula é o JavaScript, medindo os cartões),
-   e as próximas você vê rolando, sem esticar a página. */
+/* Seu feed rola aqui dentro, menor que antes: no celular aparecem
+   2 postagens e um pedaço da próxima (a altura exata quem calcula
+   é o JavaScript, medindo os cartões), sobrando página ao redor
+   pra rolar o resto sem ficar preso no feed. */
 .galeria-rolavel { position: relative; }
 .galeria {
   display: grid;
@@ -399,7 +400,10 @@ img { max-width: 100%; display: block; }
      página; no fim, rolar pra baixo desce a página (encadeamento
      natural, no toque e na roda do mouse). */
   overscroll-behavior: auto;
-  scroll-behavior: smooth;
+  /* gesto vertical livre: ao acabar as postagens, a rolagem
+     continua na página (encadeamento), sem travar aqui dentro */
+  touch-action: pan-y;
+  -webkit-overflow-scrolling: touch;
   scrollbar-width: thin;
   scrollbar-color: var(--terracota-escura) var(--creme-marca);
   padding: 4px 6px 10px 4px;
@@ -409,8 +413,8 @@ img { max-width: 100%; display: block; }
 .galeria::-webkit-scrollbar-track { background: var(--creme-marca); border-radius: 999px; }
 .galeria::-webkit-scrollbar-thumb { background: var(--terracota-escura); border-radius: 999px; }
 .galeria:focus-visible { outline: 3px solid var(--terracota); outline-offset: 3px; border-radius: var(--raio); }
-/* No computador, suas 3 postagens ficam lado a lado; no celular,
-   uma embaixo da outra. Nos dois casos, só 3 por vez. */
+/* No computador, suas postagens ficam lado a lado; no celular,
+   uma embaixo da outra, 2 e um pedaço da próxima por vez. */
 @media (min-width: 700px) { .galeria { grid-template-columns: repeat(3, 1fr); } }
 
 @media (prefers-reduced-motion: reduce) {

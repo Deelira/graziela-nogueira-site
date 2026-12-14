@@ -211,28 +211,36 @@
     });
   }
 
-  /* ---------- feed rolável: só 3 postagens por vez ----------
-     Meço a altura dos primeiros cartões e travo a área do feed
-     nessa altura; o resto aparece rolando aqui dentro. */
+  /* ---------- feed rolável, menor: 2 postagens e um pedaço ----------
+     Meço a altura dos primeiros cartões e deixo a área do feed
+     nessa altura (2 inteiras + um pedaço da próxima no celular),
+     sobrando página ao redor. Ao chegar no fim das postagens, a
+     rolagem continua na página: nada aqui segura o gesto. */
   function ajustarAlturaFeed() {
-    if (totalPostsAtual <= 3) {
+    if (totalPostsAtual <= 2) {
       galeria.style.maxHeight = "";
       return;
     }
     var cartoes = galeria.children;
     if (!cartoes.length) return;
     var colunas = window.getComputedStyle(galeria).gridTemplateColumns.split(" ").length;
-    var linhasVisiveis = Math.ceil(3 / colunas);
-    var altura = 0;
-    for (var linha = 0; linha < linhasVisiveis; linha++) {
-      var maiorDaLinha = 0;
+    function alturaDaLinha(linha) {
+      var maior = 0;
       for (var i = linha * colunas; i < Math.min((linha + 1) * colunas, cartoes.length); i++) {
-        maiorDaLinha = Math.max(maiorDaLinha, cartoes[i].offsetHeight);
+        maior = Math.max(maior, cartoes[i].offsetHeight);
       }
-      altura += maiorDaLinha;
+      return maior;
     }
-    /* vãos entre linhas (20px) + respiro de cima e de baixo do feed */
-    altura += (linhasVisiveis - 1) * 20 + 14;
+    var altura;
+    if (colunas === 1) {
+      /* celular: 2 postagens inteiras + 35% da próxima, pra ficar
+         claro que dá pra rolar e sobrar página em volta */
+      altura = alturaDaLinha(0) + alturaDaLinha(1) + 20 * 2 +
+        Math.round(alturaDaLinha(2) * 0.35) + 14;
+    } else {
+      /* computador: uma fileira por vez */
+      altura = alturaDaLinha(0) + 14;
+    }
     galeria.style.maxHeight = altura + "px";
   }
 

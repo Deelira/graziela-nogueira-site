@@ -19,6 +19,13 @@ const NOVIDADES_CONFIG = {
   "selo": "#c2504a",
   "novidades": [
     {
+      "id": "estetica-premium-2026-12-14",
+      "data": "14/12/2026",
+      "titulo": "Página mais alinhada e profissional",
+      "texto": "Centralizei os botões principais da sua página e igualei o tamanho deles no celular, mantendo sua identidade delicada.",
+      "comoUsar": "é só abrir a página no celular e conferir."
+    },
+    {
       "id": "adm-direto",
       "data": "13/12/2026",
       "titulo": "Entrou uma vez, não pede senha de novo",

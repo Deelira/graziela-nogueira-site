@@ -729,3 +729,12 @@ body.sem-rolagem { overflow: hidden; }
 .admin-lista-cabeca .btn { margin-left: auto; }
 .admin-galeria { overflow: visible; }
 .admin-galeria .post { cursor: default; }
+
+/* Auditoria estética premium 14/12/2026 */
+.btn{text-align:center;justify-content:center}
+.contato-acoes .btn{width:min(320px,100%)}
+@media(max-width:760px){
+  .hero{text-align:center}
+  .hero .btn,.sobre-grid .btn{display:flex;width:min(320px,100%);margin-inline:auto}
+  .hero-nota{text-align:center}
+}

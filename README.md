@@ -136,3 +136,13 @@ no `index.html`.
 ## Central de novidades do painel
 
 O sino no topo do `admin.html` mostra as melhorias para o dono do negócio, com selo de não lidas (estado guardado no navegador). Para anunciar uma melhoria nova, adicione um item no topo da lista `novidades` em `assets/js/novidades.js`, com um `id` novo e único, data, título, texto simples e `comoUsar`. O selo acende sozinho para quem ainda não viu.
+
+## Agenda completa (15/12/2026)
+
+`assets/js/nicho-plus.js` (página pública + painel, nas cores da identidade):
+confirmação/lembrete WhatsApp com mensagem pronta no painel, lista de espera
+pública sem vaga, avaliação pós-atendimento com aprovação no painel
+(exemplo sinalizado, nenhum depoimento inventado), sinal Pix configurável
+por ela (nenhuma chave vem preenchida), FAQ da primeira sessão e ficha da
+paciente com evolução por sessão. Demonstração em localStorage; versão
+oficial pede backend/LGPD para dados de saúde.

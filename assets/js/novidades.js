@@ -19,6 +19,13 @@ const NOVIDADES_CONFIG = {
   "selo": "#c2504a",
   "novidades": [
     {
+          "id": "nicho-completo-2026-12-15",
+          "data": "15/12/2026",
+          "titulo": "Agenda completa: lembrete, lista de espera e evolução",
+          "texto": "Sua página ganhou o pacote de agenda: lembrete/confirmação no WhatsApp com mensagem pronta, lista de espera quando não tiver vaga, avaliação pós-atendimento (só aparece a que você aprovar), sinal Pix configurável por você, perguntas frequentes da primeira sessão e a ficha da paciente com a evolução de cada sessão.",
+          "comoUsar": "nos próximos atendimentos, toque em “Lembrar / confirmar”; quem entrar na lista de espera aparece aqui; registre a evolução na ficha de cada paciente depois da sessão."
+    },
+    {
       "id": "gestao-completa-2026-12-14",
       "data": "14/12/2026",
       "titulo": "Agora você cuida da agenda e das pacientes aqui",
